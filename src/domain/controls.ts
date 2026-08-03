@@ -71,7 +71,10 @@ export const detectorRegistry: Record<DetectorName, Detector> = {
   AI_FALLBACK: (c) => Boolean(c.deterministicFallback) && c.evaluationCases.some((item) => item.fallbackUsed && item.input === "Model unavailable" && item.actualOutput === item.expectedOutput),
   METRIC_DEFINITION: (c) => c.metricDefinitions.length > 0 && c.metricDefinitions.every((metric) => Boolean(metric.formula && metric.source && metric.denominator && metric.window && metric.owner)),
   OUTCOME_CLAIM: (c) => /could|may|hypothesis|unknown/i.test(c.opportunity.outcomeHypothesis) && c.evidenceRecords.every((record) => record.claimCeiling !== "verified-synthetic" || record.evidenceClass === "synthetic-observation"),
-  RELEASE_COMPLETENESS: (c) => Boolean(c.releaseDecision.owner && c.releaseDecision.rolloutBoundary && c.releaseDecision.acceptanceEvidenceIds.length && c.releaseDecision.incidentPath && c.releaseDecision.learningDecision),
+  RELEASE_COMPLETENESS: (c) => {
+    const hasBlockingUnknown = c.regulatoryUnknowns.some((unknown) => unknown.releaseBlocked) || c.evidenceRecords.some((record) => record.evidenceClass === "unknown");
+    return Boolean(c.releaseDecision.owner && c.releaseDecision.rolloutBoundary && c.releaseDecision.acceptanceEvidenceIds.length && c.releaseDecision.incidentPath && c.releaseDecision.learningDecision) && (!hasBlockingUnknown || c.releaseDecision.status === "hold");
+  },
   ROLLBACK_READINESS: (c) => c.rollbackCheckpoints.length > 0 && c.rollbackCheckpoints.every((checkpoint) => Boolean(checkpoint.trigger && checkpoint.action && checkpoint.owner && checkpoint.verified)),
   CLAIM_CEILING: (c) => c.evidenceRecords.every((record) => claimCeilings.includes(record.claimCeiling)) && c.metricDefinitions.every((metric) => claimCeilings.includes(metric.claimCeiling)),
 };
@@ -99,7 +102,7 @@ export function mutateControlFixture(context: ControlContext, detector: Detector
     case "AI_FALLBACK": bad.aiEnabled = false; bad.deterministicFallback = ""; break;
     case "METRIC_DEFINITION": bad.metricDefinitions[0].denominator = ""; break;
     case "OUTCOME_CLAIM": bad.opportunity.outcomeHypothesis = "Cycle time improved 40%."; break;
-    case "RELEASE_COMPLETENESS": bad.releaseDecision.owner = ""; break;
+    case "RELEASE_COMPLETENESS": bad.releaseDecision.status = "released"; break;
     case "ROLLBACK_READINESS": bad.rollbackCheckpoints[0].action = ""; break;
     case "CLAIM_CEILING": (bad.evidenceRecords[0] as unknown as { claimCeiling: string }).claimCeiling = "production-proven"; break;
   }

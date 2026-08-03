@@ -9,6 +9,9 @@ describe("synthetic product-management chain", () => {
     expect(results).toHaveLength(detectorNames.length);
     expect(results.map((result) => result.detector)).toEqual(detectorNames);
     expect(results.every((result) => result.passed)).toBe(true);
+    const prematureRelease = structuredClone(governedControlContext);
+    prematureRelease.releaseDecision.status = "released";
+    expect(runControls(prematureRelease).find((result) => result.detector === "RELEASE_COMPLETENESS")?.passed).toBe(false);
   });
 
   it("keeps evidence, evaluation, review, metrics, release, and rollback inspectable", () => {
