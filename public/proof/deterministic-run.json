@@ -1,0 +1,45 @@
+{
+  "governed": {
+    "claimCeiling": "verified-synthetic",
+    "detectors": [
+      "AI_FALLBACK",
+      "API_BOUNDARY",
+      "CLAIM_CEILING",
+      "CLINICAL_AUTHORITY",
+      "EVIDENCE_CLASS",
+      "LEGACY_DEPENDENCY",
+      "MDS_LTCF_TERM_GUARD",
+      "METRIC_DEFINITION",
+      "OUTCOME_CLAIM",
+      "REGULATORY_UNKNOWN",
+      "RELEASE_COMPLETENESS",
+      "ROLLBACK_READINESS",
+      "SOURCE_FRESHNESS",
+      "SOURCE_IDENTITY",
+      "ZERO_INPUT"
+    ],
+    "evaluations": [
+      "EVAL-01",
+      "EVAL-02",
+      "EVAL-03",
+      "EVAL-04"
+    ],
+    "evidence": [
+      "EVD-001",
+      "EVD-002",
+      "EVD-003"
+    ],
+    "realWorldOutcomes": "UNKNOWN",
+    "releaseDecision": "HOLD",
+    "schemaVersion": "1.0.0"
+  },
+  "byteLength": 506,
+  "hashAlgorithm": "sha256",
+  "hash": "f449e4c0558322e5fc2d767a9b7eb3f6997b8d1d7b4aec3570a053d9c7450d40",
+  "deterministicRuns": 2,
+  "metadataExcluded": [
+    "build timestamp",
+    "deployment URL",
+    "provider ID"
+  ]
+}
