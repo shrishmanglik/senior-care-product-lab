@@ -13,8 +13,8 @@
     "test:unit": "vitest run tests/unit",
     "test:integration": "vitest run tests/integration tests/component",
     "test:e2e": "playwright test",
-    "proof:generate": "node scripts/generate-proof.mjs",
-    "proof:check": "node scripts/generate-proof.mjs --check",
+    "proof:generate": "tsx scripts/generate-proof.ts",
+    "proof:check": "tsx scripts/generate-proof.ts --check",
     "linkcheck": "node scripts/check-links.mjs",
     "check": "npm run proof:check && npm run test && npm run typecheck && npm run lint && npm run linkcheck && npm run build"
   },
@@ -43,6 +43,7 @@
     "eslint-config-next": "16.3.0",
     "jsdom": "^30.0.1",
     "tailwindcss": "^4",
+    "tsx": "^4.23.5",
     "typescript": "^5",
     "vitest": "^4.1.10",
     "wait-on": "^9.1.0"

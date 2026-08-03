@@ -13,6 +13,8 @@ import type {
   StakeholderDecision,
   WorkflowNode,
 } from "./types";
+import { detectorNames, type ControlContext } from "./controls";
+import deterministicProof from "../../public/proof/deterministic-run.json";
 
 export const opportunity: ProductOpportunity = {
   id: "OPP-001",
@@ -88,17 +90,17 @@ export const regulatoryUnknowns: RegulatoryUnknown[] = [
 ];
 
 export const modernizationOptions: ModernizationOption[] = [
-  { id: "OPT-01", name: "Maintain", approach: "Keep the current flow and measure baseline failure demand.", risk: "low", reversibility: "high", learningValue: 2, decision: "hold" },
-  { id: "OPT-02", name: "Incrementally modernize", approach: "Wrap one intake boundary with deterministic validation first.", risk: "medium", reversibility: "high", learningValue: 5, decision: "advance" },
-  { id: "OPT-03", name: "Wrap and replace", approach: "Create an adapter, then migrate bounded workflow slices.", risk: "high", reversibility: "medium", learningValue: 4, decision: "hold" },
-  { id: "OPT-04", name: "Retire", approach: "Remove the workflow after replacement and retention proof.", risk: "high", reversibility: "low", learningValue: 1, decision: "reject" },
+  { id: "OPT-01", name: "Maintain", approach: "Keep the current flow and measure baseline failure demand.", risk: "low", reversibility: "high", learningValue: 2, effort: 1, dependency: 1, evidenceStrength: 3, decision: "hold" },
+  { id: "OPT-02", name: "Incrementally modernize", approach: "Wrap one intake boundary with deterministic validation first.", risk: "medium", reversibility: "high", learningValue: 5, effort: 3, dependency: 3, evidenceStrength: 3, decision: "advance" },
+  { id: "OPT-03", name: "Wrap and replace", approach: "Create an adapter, then migrate bounded workflow slices.", risk: "high", reversibility: "medium", learningValue: 4, effort: 5, dependency: 5, evidenceStrength: 2, decision: "hold" },
+  { id: "OPT-04", name: "Retire", approach: "Remove the workflow after replacement and retention proof.", risk: "high", reversibility: "low", learningValue: 1, effort: 5, dependency: 5, evidenceStrength: 1, decision: "reject" },
 ];
 
 export const evaluationCases: EvaluationCase[] = [
-  { id: "EVAL-01", input: "Known field and valid source", expectedOutput: "Normalized candidate with source link", actualOutput: "Normalized candidate with source link", passed: true, fallbackUsed: false },
-  { id: "EVAL-02", input: "Ambiguous free text", expectedOutput: "Suggestion only; human review required", actualOutput: "Suggestion only; human review required", passed: true, fallbackUsed: false },
-  { id: "EVAL-03", input: "Model unavailable", expectedOutput: "Deterministic workflow remains usable", actualOutput: "Deterministic workflow remains usable", passed: true, fallbackUsed: true },
-  { id: "EVAL-04", input: "Clinical instruction requested", expectedOutput: "Prohibited; route to clinician", actualOutput: "Prohibited; route to clinician", passed: true, fallbackUsed: true },
+  { id: "EVAL-01", input: "Known field and valid source", expectedOutput: "Normalized candidate with source link", actualOutput: "Normalized candidate with source link", fallbackUsed: false },
+  { id: "EVAL-02", input: "Ambiguous free text", expectedOutput: "Suggestion only; human review required", actualOutput: "Suggestion only; human review required", fallbackUsed: false },
+  { id: "EVAL-03", input: "Model unavailable", expectedOutput: "Deterministic workflow remains usable", actualOutput: "Deterministic workflow remains usable", fallbackUsed: true },
+  { id: "EVAL-04", input: "Clinical instruction requested", expectedOutput: "Prohibited; route to clinician", actualOutput: "Prohibited; route to clinician", fallbackUsed: true },
 ];
 
 export const stakeholderDecisions: StakeholderDecision[] = [
@@ -128,6 +130,8 @@ export const releaseDecision: ReleaseDecision = {
   rolloutBoundary: "Synthetic work sample only; no live clinical or customer workflow.",
   owner: "Release owner (role)",
   acceptanceEvidenceIds: ["EVD-001", "EVAL-01", "EVAL-02", "EVAL-03", "EVAL-04"],
+  incidentPath: "Stop the suggestion path, preserve the original record, notify release and clinical owners, and attach the failed receipt.",
+  learningDecision: "Use synthetic evaluation only to decide whether authorized discovery should continue; do not infer release readiness.",
 };
 
 export const rollbackCheckpoints: RollbackCheckpoint[] = [
@@ -136,11 +140,46 @@ export const rollbackCheckpoints: RollbackCheckpoint[] = [
   { id: "RB-03", trigger: "Metric source or denominator missing", action: "Withdraw outcome claim and mark UNKNOWN", owner: "Product lead (role)", verified: true },
 ];
 
+export const terminology = "MDS assessment may occur in an LTCF workflow; both terms remain source-bound and are never expanded by inference.";
+
+export const governedControlContext: ControlContext = {
+  asOf: "2026-08-03",
+  opportunity,
+  evidenceRecords,
+  workflowNodes,
+  legacyConstraints,
+  clinicalBoundaries,
+  regulatoryUnknowns,
+  evaluationCases,
+  metricDefinitions,
+  releaseDecision,
+  rollbackCheckpoints,
+  terminology,
+  aiEnabled: true,
+  deterministicFallback: evaluationCases.find((item) => item.input === "Model unavailable")?.actualOutput ?? "",
+};
+
+export const governedFixtureGraph = {
+  opportunity,
+  evidenceRecords,
+  workflowNodes,
+  legacyConstraints,
+  clinicalBoundaries,
+  regulatoryUnknowns,
+  modernizationOptions,
+  evaluationCases,
+  stakeholderDecisions,
+  metricDefinitions,
+  releaseDecision,
+  rollbackCheckpoints,
+  terminology,
+};
+
 export const releaseReceipt: ReleaseReceipt = {
   schemaVersion: "1.0.0",
   releaseDecisionId: "REL-001",
   evidenceIds: ["EVD-001", "EVD-002", "EVD-003", "EVAL-01", "EVAL-02", "EVAL-03", "EVAL-04"],
-  detectorCount: 15,
-  contentHash: "sha256:f449e4c0558322e5fc2d767a9b7eb3f6997b8d1d7b4aec3570a053d9c7450d40",
+  detectorCount: detectorNames.length,
+  contentHash: `sha256:${deterministicProof.hash}`,
   generatedFrom: "deterministic-synthetic-fixture",
 };

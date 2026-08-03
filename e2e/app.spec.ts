@@ -16,6 +16,16 @@ test("all eight states render intentional feedback", async ({ page }) => {
   for (const state of ["empty", "loading", "blocked", "failed", "recovery", "superseded", "UNKNOWN"]) {
     await page.getByRole("button", { name: state, exact: true }).click();
     await expect(page.locator(".state-boundary")).toBeVisible();
+    const scan = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
+    expect(scan.violations, `${state} state has accessibility violations`).toEqual([]);
+    const overflow = await page.evaluate(() => document.body.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow, `${state} state has horizontal overflow`).toBeLessThanOrEqual(1);
+    if (state === "failed") {
+      await expect(page.getByRole("link", { name: "Open failure receipt" })).toHaveAttribute("href", "/proof");
+    } else {
+      await page.locator(".state-boundary button").click();
+      await expect(page.locator(".state-boundary")).toHaveCount(0);
+    }
   }
   await page.getByRole("button", { name: "ready", exact: true }).click();
   await expect(page.locator(".state-boundary")).toHaveCount(0);
@@ -29,12 +39,12 @@ test("every surface is keyboard-operable and contains its governed ready state",
     await navigation.getByRole("button", { name: new RegExp(`${surface.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`) }).focus();
     await page.keyboard.press("Enter");
     await expect(page.getByRole("heading", { name: heading })).toBeVisible();
+    const scan = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
+    expect(scan.violations, `${surface} has accessibility violations`).toEqual([]);
     const overflow = await page.evaluate(() => document.body.scrollWidth - document.documentElement.clientWidth);
     expect(overflow, `${surface} has horizontal overflow`).toBeLessThanOrEqual(1);
-    if (surface === "Modernization lab" || surface === "Release & recovery") {
-      const slug = surface === "Modernization lab" ? "modernization" : "release";
-      await page.screenshot({ path: `docs/screenshots/${testInfo.project.name}-${slug}.png`, fullPage: true });
-    }
+    const slug = surface === "Modernization lab" ? "modernization" : surface === "Release & recovery" ? "release" : surface.toLowerCase().replace(/[^a-z]+/g, "-").replace(/(^-|-$)/g, "");
+    await page.screenshot({ path: `docs/screenshots/${testInfo.project.name}-${slug}.png`, fullPage: true });
   }
 });
 

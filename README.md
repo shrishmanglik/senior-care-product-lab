@@ -34,7 +34,7 @@ AI is a bounded, replaceable suggestion interface. The core workflow is determin
 
 `SOURCE_IDENTITY`, `SOURCE_FRESHNESS`, `EVIDENCE_CLASS`, `CLINICAL_AUTHORITY`, `REGULATORY_UNKNOWN`, `MDS_LTCF_TERM_GUARD`, `LEGACY_DEPENDENCY`, `API_BOUNDARY`, `ZERO_INPUT`, `AI_FALLBACK`, `METRIC_DEFINITION`, `OUTCOME_CLAIM`, `RELEASE_COMPLETENESS`, `ROLLBACK_READINESS`, and `CLAIM_CEILING`.
 
-The governed specification deliberately contains the misspelling `MDS_LTFC_TERM_GUARD`; the implemented `MDS_LTCF_TERM_GUARD` test rejects that token. Each detector has a bad fixture, good fixture, and disabled-detector mutation test. A disabled detector fails closed while a clean control passes in the same run.
+The governed specification deliberately contains the misspelling `MDS_LTFC_TERM_GUARD`; the implemented `MDS_LTCF_TERM_GUARD` test rejects that token. Each detector evaluates the same governed fixture graph rendered by the product, has one bad graph mutation paired with a clean control, and has a disabled-detector mutation test. The receipt hashes the complete governed graph plus actual control results; changing governed content changes the hash and restoring it reproduces identical bytes.
 
 ## Run locally
 
@@ -73,6 +73,8 @@ npx.cmd playwright install chromium
 npm.cmd run test:e2e
 npm.cmd run test:e2e
 ```
+
+The browser matrix contains 8 cases per run (4 scenarios across desktop and mobile), scans every ready surface and every shared non-ready state with axe, checks overflow and links, and captures all eight ready surfaces at both viewports.
 
 ## Evidence interpretation
 

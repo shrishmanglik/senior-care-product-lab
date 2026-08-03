@@ -87,6 +87,9 @@ export interface ModernizationOption {
   risk: "low" | "medium" | "high";
   reversibility: "low" | "medium" | "high";
   learningValue: number;
+  effort: number;
+  dependency: number;
+  evidenceStrength: number;
   decision: "advance" | "hold" | "reject";
 }
 
@@ -95,7 +98,6 @@ export interface EvaluationCase {
   input: string;
   expectedOutput: string;
   actualOutput: string;
-  passed: boolean;
   fallbackUsed: boolean;
 }
 
@@ -122,6 +124,8 @@ export interface ReleaseDecision {
   rolloutBoundary: string;
   owner: string;
   acceptanceEvidenceIds: string[];
+  incidentPath: string;
+  learningDecision: string;
 }
 
 export interface RollbackCheckpoint {

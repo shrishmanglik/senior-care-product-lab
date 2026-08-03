@@ -13,6 +13,8 @@ describe("state and workflow interaction", () => {
     expect(screen.getAllByRole("button", { name: "UNKNOWN" })).toHaveLength(1);
     await user.click(screen.getByRole("button", { name: "UNKNOWN" }));
     expect(screen.getByRole("status")).toHaveTextContent("Evidence is UNKNOWN");
+    await user.click(screen.getByRole("button", { name: "Assign evidence owner" }));
+    expect(screen.getByRole("heading", { name: "Facts, hypotheses, assumptions, and unknowns stay separate" })).toBeInTheDocument();
   });
 
   it("navigates to the modernization control matrix", async () => {

@@ -38,7 +38,7 @@ button { color: inherit; }
 .sidebar nav button.active { color: #fff; background: #1f4436; box-shadow: inset 3px 0 #6fd1a9; }
 .sidebar nav svg { width: 19px; flex: 0 0 auto; }
 .sidebar nav button span { font-size: 13px; font-weight: 700; }
-.sidebar nav small { display: block; margin-bottom: 2px; color: #789187; font-size: 9px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.sidebar nav small { display: block; margin-bottom: 2px; color: #82a096; font-size: 9px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
 .sidebar nav button.active small { color: #8dd8ba; }
 .sidebar-foot { margin-top: auto; display: flex; gap: 10px; padding: 15px; border: 1px solid #2d4a3f; border-radius: 12px; color: #9eb4ab; background: #183329; }
 .sidebar-foot svg { width: 18px; flex: 0 0 auto; color: #74d2ad; }
@@ -160,7 +160,10 @@ dd { margin: 0; font-size: 12px; font-weight: 700; text-align: right; }
 .sequence li > span { display: grid; place-items: center; align-self: start; height: 29px; border-radius: 50%; background: var(--mint); color: var(--green); font-size: 8px; font-weight: 900; text-transform: uppercase; }
 .sequence strong { font-size: 11px; }
 .sequence p { margin: 4px 0 0; color: var(--muted); font-size: 9px; line-height: 1.5; }
-.sequence li.muted { opacity: .58; }
+.sequence li.muted { opacity: 1; }
+.sequence li.muted > span { background: #dcefe6; color: #315e4c; }
+.sequence li.muted strong { color: #52625c; }
+.sequence li.muted p { color: #52625c; }
 .lab-choice { margin-bottom: 20px; }
 .lab-choice .panel { position: relative; min-height: 230px; }
 .chosen-panel { border-color: #6caf91; box-shadow: inset 0 3px var(--green); }
@@ -187,9 +190,10 @@ dd { margin: 0; font-size: 12px; font-weight: 700; text-align: right; }
 .decision-dot.tone-neutral { background: #839089; }
 .review-card h3 { font-size: 13px; }
 .review-card p { margin: 9px 0; color: var(--muted); font-size: 10px; line-height: 1.5; }
-.review-card small { color: #819088; font-size: 9px; }
+.review-card small { color: #52625c; font-size: 9px; }
 .decision-banner { display: grid; grid-template-columns: 45px minmax(0, 1fr); margin-top: 20px; background: var(--green-dark); color: #fff; }
 .decision-banner > svg { width: 30px; color: #79d2ae; }
+.decision-banner .eyebrow { color: #b8d0c5; }
 .decision-banner h3 { margin: 0 0 8px; font-family: Georgia, serif; font-size: 24px; font-weight: 500; }
 .decision-banner p:last-child { margin: 0; color: #b8d0c5; font-size: 11px; line-height: 1.6; }
 .metric-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
@@ -203,6 +207,7 @@ dd { margin: 0; font-size: 12px; font-weight: 700; text-align: right; }
 .metric-card dd { margin-top: 3px; text-align: left; font-size: 9px; line-height: 1.35; }
 .release-hero { display: grid; grid-template-columns: 110px minmax(0, 1fr); align-items: center; gap: 26px; margin-bottom: 20px; padding: 26px; border-radius: 15px; background: #2e271c; color: #fff; }
 .release-status { display: grid; place-items: center; width: 95px; height: 95px; border: 2px solid #e5af62; border-radius: 50%; color: #f0c17c; font-weight: 900; letter-spacing: .15em; }
+.release-hero .eyebrow { color: #f0c17c; }
 .release-hero h3 { margin: 0 0 8px; font-family: Georgia, serif; font-size: 22px; font-weight: 500; }
 .release-hero > div:last-child > p:last-child { margin: 0; color: #cfbfaa; font-size: 11px; }
 .release-columns { margin-bottom: 20px; }
@@ -211,9 +216,10 @@ dd { margin: 0; font-size: 12px; font-weight: 700; text-align: right; }
 .rollback > svg { width: 16px; color: var(--green); }
 .rollback strong, .unknown-item strong { font-size: 10px; line-height: 1.4; }
 .rollback p, .unknown-item p { margin: 3px 0; color: var(--muted); font-size: 9px; }
-.rollback small { color: #89958f; font-size: 8px; }
+.rollback small { color: #52625c; font-size: 8px; }
 .unknown-panel { background: #fffaf0; }
 .receipt { display: grid; grid-template-columns: 170px minmax(0, 1fr) auto; align-items: center; gap: 24px; padding: 24px; border-radius: 14px; background: #13271f; color: #fff; }
+.receipt .eyebrow { color: #bfe2d3; }
 .receipt h3 { margin: 0; font-size: 18px; }
 .receipt-hash span { display: block; margin-bottom: 5px; color: #85a397; font-size: 8px; font-weight: 900; letter-spacing: .12em; }
 .receipt-hash code { color: #bfe2d3; font-size: 9px; overflow-wrap: anywhere; }

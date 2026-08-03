@@ -1,8 +1,6 @@
 name: Governed validation
 
 on:
-  push:
-    branches: ["agent/senior-care-product-lab"]
   pull_request:
     branches: [main]
 
@@ -16,6 +14,8 @@ jobs:
     steps:
       - name: Checkout exact head
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
       - name: Configure Node 24
         uses: actions/setup-node@v4
         with:
@@ -42,10 +42,12 @@ jobs:
       - name: Production build bound to head
         run: npm run build
         env:
-          NEXT_PUBLIC_COMMIT_SHA: ${{ github.sha }}
+          NEXT_PUBLIC_COMMIT_SHA: ${{ github.event.pull_request.head.sha }}
       - name: Whitespace and diff guard
         run: git diff --check
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
-      - name: Browser, accessibility, links, and visual gates
+      - name: Browser, accessibility, links, and visual gates run one
+        run: npm run test:e2e
+      - name: Browser, accessibility, links, and visual gates run two
         run: npm run test:e2e
