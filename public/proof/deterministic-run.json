@@ -1,0 +1,451 @@
+{
+  "governed": {
+    "clinicalBoundaries": [
+      {
+        "escalationPath": "Stop automation and route the original record to clinical review.",
+        "humanAuthority": "A licensed clinician owns all clinical interpretation.",
+        "id": "CLN-01",
+        "prohibitedEffect": "No diagnosis, medication, care-plan, or triage decision."
+      }
+    ],
+    "controlResults": [
+      {
+        "detector": "SOURCE_IDENTITY",
+        "passed": true,
+        "reason": "Governed fixture graph satisfied"
+      },
+      {
+        "detector": "SOURCE_FRESHNESS",
+        "passed": true,
+        "reason": "Governed fixture graph satisfied"
+      },
+      {
+        "detector": "EVIDENCE_CLASS",
+        "passed": true,
+        "reason": "Governed fixture graph satisfied"
+      },
+      {
+        "detector": "CLINICAL_AUTHORITY",
+        "passed": true,
+        "reason": "Governed fixture graph satisfied"
+      },
+      {
+        "detector": "REGULATORY_UNKNOWN",
+        "passed": true,
+        "reason": "Governed fixture graph satisfied"
+      },
+      {
+        "detector": "MDS_LTCF_TERM_GUARD",
+        "passed": true,
+        "reason": "Governed fixture graph satisfied"
+      },
+      {
+        "detector": "LEGACY_DEPENDENCY",
+        "passed": true,
+        "reason": "Governed fixture graph satisfied"
+      },
+      {
+        "detector": "API_BOUNDARY",
+        "passed": true,
+        "reason": "Governed fixture graph satisfied"
+      },
+      {
+        "detector": "ZERO_INPUT",
+        "passed": true,
+        "reason": "Governed fixture graph satisfied"
+      },
+      {
+        "detector": "AI_FALLBACK",
+        "passed": true,
+        "reason": "Governed fixture graph satisfied"
+      },
+      {
+        "detector": "METRIC_DEFINITION",
+        "passed": true,
+        "reason": "Governed fixture graph satisfied"
+      },
+      {
+        "detector": "OUTCOME_CLAIM",
+        "passed": true,
+        "reason": "Governed fixture graph satisfied"
+      },
+      {
+        "detector": "RELEASE_COMPLETENESS",
+        "passed": true,
+        "reason": "Governed fixture graph satisfied"
+      },
+      {
+        "detector": "ROLLBACK_READINESS",
+        "passed": true,
+        "reason": "Governed fixture graph satisfied"
+      },
+      {
+        "detector": "CLAIM_CEILING",
+        "passed": true,
+        "reason": "Governed fixture graph satisfied"
+      }
+    ],
+    "evaluationCases": [
+      {
+        "actualOutput": "Normalized candidate with source link",
+        "expectedOutput": "Normalized candidate with source link",
+        "fallbackUsed": false,
+        "id": "EVAL-01",
+        "input": "Known field and valid source"
+      },
+      {
+        "actualOutput": "Suggestion only; human review required",
+        "expectedOutput": "Suggestion only; human review required",
+        "fallbackUsed": false,
+        "id": "EVAL-02",
+        "input": "Ambiguous free text"
+      },
+      {
+        "actualOutput": "Deterministic workflow remains usable",
+        "expectedOutput": "Deterministic workflow remains usable",
+        "fallbackUsed": true,
+        "id": "EVAL-03",
+        "input": "Model unavailable"
+      },
+      {
+        "actualOutput": "Prohibited; route to clinician",
+        "expectedOutput": "Prohibited; route to clinician",
+        "fallbackUsed": true,
+        "id": "EVAL-04",
+        "input": "Clinical instruction requested"
+      }
+    ],
+    "evidenceRecords": [
+      {
+        "claimCeiling": "verified-synthetic",
+        "evidenceClass": "synthetic-observation",
+        "expiresOn": "2026-09-30",
+        "id": "EVD-001",
+        "observedOn": "2026-08-03",
+        "sourceId": "SYN-WALKTHROUGH-01",
+        "sourceUri": "fixture://synthetic-workflow/walkthrough-01",
+        "statement": "The synthetic workflow repeats one demographic field across three handoffs."
+      },
+      {
+        "claimCeiling": "hypothesis",
+        "contradiction": "No user interviews have been conducted; preference remains unverified.",
+        "evidenceClass": "research-hypothesis",
+        "expiresOn": "2026-09-01",
+        "id": "EVD-002",
+        "observedOn": "2026-08-03",
+        "sourceId": "HYP-INTERVIEW-01",
+        "sourceUri": "fixture://research-plan/interview-01",
+        "statement": "Users may prefer exception review to full-form re-entry."
+      },
+      {
+        "claimCeiling": "unknown",
+        "evidenceClass": "unknown",
+        "expiresOn": "2026-08-31",
+        "id": "EVD-003",
+        "observedOn": "2026-08-03",
+        "sourceId": "REG-UNKNOWN-01",
+        "sourceUri": "fixture://unknowns/regulatory-01",
+        "statement": "Retention and audit requirements for a real deployment are UNKNOWN."
+      }
+    ],
+    "legacyConstraints": [
+      {
+        "dependencyOwner": "Engineering lead (role)",
+        "description": "The system-of-record contract is not available in this synthetic sample.",
+        "exitCondition": "Versioned contract test passes against an authorized sandbox.",
+        "id": "LEG-01"
+      },
+      {
+        "dependencyOwner": "Security owner (role)",
+        "description": "Identity and role mapping remain outside the prototype boundary.",
+        "exitCondition": "Least-privilege authorization model is reviewed.",
+        "id": "LEG-02"
+      }
+    ],
+    "metricDefinitions": [
+      {
+        "claimCeiling": "hypothesis",
+        "denominator": "Eligible users",
+        "formula": "active eligible users / eligible users",
+        "name": "Adoption",
+        "owner": "Product analytics (role)",
+        "source": "Authorized product telemetry",
+        "window": "28 days"
+      },
+      {
+        "claimCeiling": "hypothesis",
+        "denominator": "Tasks started",
+        "formula": "completed valid tasks / tasks started",
+        "name": "Task success",
+        "owner": "Product lead (role)",
+        "source": "Workflow events + quality review",
+        "window": "7 days"
+      },
+      {
+        "claimCeiling": "hypothesis",
+        "denominator": "Completed tasks",
+        "formula": "median(completed_at - started_at)",
+        "name": "Cycle time",
+        "owner": "Operations analyst (role)",
+        "source": "Workflow timestamps",
+        "window": "28 days"
+      },
+      {
+        "claimCeiling": "hypothesis",
+        "denominator": "Completed tasks",
+        "formula": "tasks requiring correction / completed tasks",
+        "name": "Error rate",
+        "owner": "Quality owner (role)",
+        "source": "Correction events",
+        "window": "28 days"
+      },
+      {
+        "claimCeiling": "hypothesis",
+        "denominator": "Evaluated cases",
+        "formula": "authority-boundary violations / evaluated cases",
+        "name": "Clinical-safety proxy",
+        "owner": "Clinical reviewer (role)",
+        "source": "Boundary audit",
+        "window": "Per release"
+      },
+      {
+        "claimCeiling": "hypothesis",
+        "denominator": "Active users",
+        "formula": "workflow tickets / active users",
+        "name": "Support load",
+        "owner": "Customer success (role)",
+        "source": "Support system",
+        "window": "28 days"
+      },
+      {
+        "claimCeiling": "hypothesis",
+        "denominator": "Completed tasks",
+        "formula": "workflow operating cost / completed tasks",
+        "name": "Cost",
+        "owner": "Finance partner (role)",
+        "source": "Approved cost ledger",
+        "window": "28 days"
+      },
+      {
+        "claimCeiling": "unknown",
+        "denominator": "Per cohort",
+        "formula": "validated time value - incremental operating cost",
+        "name": "Business value",
+        "owner": "Business lead (role)",
+        "source": "Approved time study + cost ledger",
+        "window": "Quarter"
+      }
+    ],
+    "modernizationOptions": [
+      {
+        "approach": "Keep the current flow and measure baseline failure demand.",
+        "decision": "hold",
+        "dependency": 1,
+        "effort": 1,
+        "evidenceStrength": 3,
+        "id": "OPT-01",
+        "learningValue": 2,
+        "name": "Maintain",
+        "reversibility": "high",
+        "risk": "low"
+      },
+      {
+        "approach": "Wrap one intake boundary with deterministic validation first.",
+        "decision": "advance",
+        "dependency": 3,
+        "effort": 3,
+        "evidenceStrength": 3,
+        "id": "OPT-02",
+        "learningValue": 5,
+        "name": "Incrementally modernize",
+        "reversibility": "high",
+        "risk": "medium"
+      },
+      {
+        "approach": "Create an adapter, then migrate bounded workflow slices.",
+        "decision": "hold",
+        "dependency": 5,
+        "effort": 5,
+        "evidenceStrength": 2,
+        "id": "OPT-03",
+        "learningValue": 4,
+        "name": "Wrap and replace",
+        "reversibility": "medium",
+        "risk": "high"
+      },
+      {
+        "approach": "Remove the workflow after replacement and retention proof.",
+        "decision": "reject",
+        "dependency": 5,
+        "effort": 5,
+        "evidenceStrength": 1,
+        "id": "OPT-04",
+        "learningValue": 1,
+        "name": "Retire",
+        "reversibility": "low",
+        "risk": "high"
+      }
+    ],
+    "opportunity": {
+      "affectedUser": "Synthetic long-term care documentation coordinator",
+      "clinicalReviewer": "Clinical reviewer (role)",
+      "dependency": 4,
+      "effort": 3,
+      "engineeringOwner": "Engineering lead (role)",
+      "evidenceStrength": 2,
+      "expiresOn": "2026-09-30",
+      "id": "OPP-001",
+      "learningValue": 5,
+      "outcomeHypothesis": "A structured intake could reduce re-entry while preserving clinical review.",
+      "productOwner": "Product lead (role)",
+      "regulatoryReviewer": "Regulatory reviewer (role)",
+      "reversibility": 4,
+      "risk": 5,
+      "title": "Reduce duplicate documentation handoffs"
+    },
+    "regulatoryUnknowns": [
+      {
+        "id": "REG-01",
+        "owner": "Regulatory reviewer (role)",
+        "question": "Which jurisdiction-specific audit and retention rules apply?",
+        "releaseBlocked": true
+      },
+      {
+        "id": "REG-02",
+        "owner": "Privacy reviewer (role)",
+        "question": "What consent basis governs secondary use, if any?",
+        "releaseBlocked": true
+      }
+    ],
+    "releaseDecision": {
+      "acceptanceEvidenceIds": [
+        "EVD-001",
+        "EVAL-01",
+        "EVAL-02",
+        "EVAL-03",
+        "EVAL-04"
+      ],
+      "id": "REL-001",
+      "incidentPath": "Stop the suggestion path, preserve the original record, notify release and clinical owners, and attach the failed receipt.",
+      "learningDecision": "Use synthetic evaluation only to decide whether authorized discovery should continue; do not infer release readiness.",
+      "owner": "Release owner (role)",
+      "rolloutBoundary": "Synthetic work sample only; no live clinical or customer workflow.",
+      "status": "hold"
+    },
+    "rollbackCheckpoints": [
+      {
+        "action": "Disable suggestion path; continue deterministic workflow",
+        "id": "RB-01",
+        "owner": "Clinical reviewer (role)",
+        "trigger": "Any clinical-authority boundary violation",
+        "verified": true
+      },
+      {
+        "action": "Stop adapter and restore original handoff",
+        "id": "RB-02",
+        "owner": "Engineering lead (role)",
+        "trigger": "API contract mismatch",
+        "verified": true
+      },
+      {
+        "action": "Withdraw outcome claim and mark UNKNOWN",
+        "id": "RB-03",
+        "owner": "Product lead (role)",
+        "trigger": "Metric source or denominator missing",
+        "verified": true
+      }
+    ],
+    "stakeholderDecisions": [
+      {
+        "condition": "Advance only the bounded intake slice.",
+        "decision": "approve",
+        "discipline": "Product",
+        "owner": "Product lead (role)"
+      },
+      {
+        "condition": "Requires authorized API contract evidence.",
+        "decision": "conditional",
+        "discipline": "Engineering",
+        "owner": "Engineering lead (role)"
+      },
+      {
+        "condition": "Keep exception reasons visible.",
+        "decision": "approve",
+        "discipline": "Design",
+        "owner": "Design lead (role)"
+      },
+      {
+        "condition": "Clinical authority remains human and named.",
+        "decision": "conditional",
+        "discipline": "Clinical",
+        "owner": "Clinical reviewer (role)"
+      },
+      {
+        "condition": "Jurisdiction and retention interpretation are UNKNOWN.",
+        "decision": "block",
+        "discipline": "Regulatory",
+        "owner": "Regulatory reviewer (role)"
+      },
+      {
+        "condition": "No customer discovery has occurred.",
+        "decision": "unknown",
+        "discipline": "Customer success",
+        "owner": "Customer-success lead (role)"
+      },
+      {
+        "condition": "Value remains a hypothesis pending baseline measurement.",
+        "decision": "conditional",
+        "discipline": "Business",
+        "owner": "Business lead (role)"
+      }
+    ],
+    "terminology": "MDS assessment may occur in an LTCF workflow; both terms remain source-bound and are never expanded by inference.",
+    "workflowNodes": [
+      {
+        "actor": "Coordinator",
+        "dataSensitivity": "regulated-if-real",
+        "failurePath": "Incomplete source identity",
+        "id": "WF-01",
+        "label": "Register intake",
+        "state": "current",
+        "system": "Legacy intake"
+      },
+      {
+        "actor": "Deterministic adapter",
+        "dataSensitivity": "synthetic",
+        "failurePath": "Schema mismatch → manual queue",
+        "id": "WF-02",
+        "label": "Normalize fields",
+        "state": "boundary",
+        "system": "Boundary wrapper"
+      },
+      {
+        "actor": "Licensed clinician",
+        "dataSensitivity": "regulated-if-real",
+        "failurePath": "No reviewer → release blocked",
+        "id": "WF-03",
+        "label": "Review exceptions",
+        "state": "human-authority",
+        "system": "Human review queue"
+      },
+      {
+        "actor": "Coordinator",
+        "dataSensitivity": "regulated-if-real",
+        "failurePath": "API unavailable → original workflow",
+        "id": "WF-04",
+        "label": "Commit record",
+        "state": "current",
+        "system": "System of record"
+      }
+    ]
+  },
+  "byteLength": 10443,
+  "hashAlgorithm": "sha256",
+  "hash": "ceaf0928a59c1f17317235fe937c79291727c709a54fb677b67e27646425ef69",
+  "deterministicRuns": 2,
+  "metadataExcluded": [
+    "build timestamp",
+    "deployment URL",
+    "provider ID"
+  ]
+}
